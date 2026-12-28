@@ -223,4 +223,15 @@ function M.setup(opts)
   vim.schedule(refresh_all)
 end
 
+M.copy_and_sanitize = function()
+  vim.cmd('normal! "yy')
+  local text = vim.fn.getreg('y')
+  local username = vim.loop.os_get_passwd().username
+  local sanitized_text = text:gsub(username, "${USER}")
+  vim.fn.setreg('+', sanitized_text)
+  vim.fn.setreg('"', sanitized_text)
+  vim.notify("safe copy (username removed)")
+end
+
+
 return M
